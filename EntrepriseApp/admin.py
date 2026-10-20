@@ -2,6 +2,11 @@ from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 
 from .models import Utilisateur, Entreprise
+from VehiculeApp.models import Vehicule
+
+admin.site.site_header = 'TransConnect - Administrateur'
+admin.site.site_title = 'TransConnect'
+admin.site.index_title = 'Tableau de bord'
 
 
 @admin.register(Utilisateur)
@@ -24,6 +29,13 @@ class UtilisateurAdmin(UserAdmin):
     )
 
 
+class VehiculeInline(admin.TabularInline):
+    model = Vehicule
+    fields = ('immatriculation', 'type_vehicule', 'capacite_kg', 'disponible')
+    extra = 2
+    show_change_link = True
+
+
 @admin.register(Entreprise)
 class EntrepriseAdmin(admin.ModelAdmin):
     list_display = ('raison_sociale', 'matricule_fiscal', 'type_entreprise', 'gerant', 'created_at')
@@ -31,6 +43,7 @@ class EntrepriseAdmin(admin.ModelAdmin):
     search_fields = ('raison_sociale', 'matricule_fiscal')
     readonly_fields = ('created_at', 'updated_at')
     list_per_page = 10
+    inlines = [VehiculeInline]
 
     fieldsets = (
         ('Identification', {
