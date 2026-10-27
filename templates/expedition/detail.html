@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expédition {{ expedition.reference }}</title>
+</head>
+<body>
+    <h1>Expédition {{ expedition.reference }}</h1>
+    <dl>
+        <dt>Ville de départ</dt>
+        <dd>{{ expedition.ville_depart }}</dd>
+
+        <dt>Ville d'arrivée</dt>
+        <dd>{{ expedition.ville_arrivee }}</dd>
+
+        <dt>Poids</dt>
+        <dd>{{ expedition.poids_kg }} kg</dd>
+
+        <dt>Date souhaitée</dt>
+        <dd>{{ expedition.date_souhaitee|date:"d/m/Y" }}</dd>
+
+        <dt>Description</dt>
+        <dd>{{ expedition.description|default:"Aucune description."|linebreaksbr }}</dd>
+
+        <dt>Statut</dt>
+        <dd>{{ expedition.get_statut_display }}</dd>
+
+        <dt>Entreprise</dt>
+        <dd>{{ expedition.entreprise }}</dd>
+
+        <dt>Créée le</dt>
+        <dd>{{ expedition.created_at|date:"d/m/Y à H:i" }}</dd>
+
+        <dt>Modifiée le</dt>
+        <dd>{{ expedition.updated_at|date:"d/m/Y à H:i" }}</dd>
+    </dl>
+    <p><a href="{% url 'list' %}">Retour à la liste des expéditions</a></p>
+</body>
+</html>

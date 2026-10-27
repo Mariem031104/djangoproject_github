@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des expéditions</title>
+</head>
+<body>
+    <h1>Liste des expéditions</h1>
+    <table border="1">
+        <tr>
+            <th>Référence</th>
+            <th>Départ</th>
+            <th>Arrivée</th>
+            <th>Actions</th>
+        </tr>
+        {% for expedition in liste %}
+        <tr>
+            <td>{{ expedition.reference }}</td>
+            <td>{{ expedition.ville_depart }}</td>
+            <td>{{ expedition.ville_arrivee }}</td>
+            <td>
+                <a href="{% url 'details' expedition.pk %}">Voir</a> |
+                <a href="{% url 'delete' expedition.pk %}" onclick="return confirm('Supprimer ?');">Supprimer</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">Aucune expédition</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
