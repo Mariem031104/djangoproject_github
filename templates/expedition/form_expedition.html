@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% if object %}Modifier une expédition{% else %}Créer une expédition{% endif %}</title>
+</head>
+<body>
+    <h1>
+        {% if object %}Modifier l'expédition {{ object.reference }}{% else %}Créer une expédition{% endif %}
+    </h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Creer</button>
+        <a href="{% url 'list' %}">Annuler</a>
+    </form>
+</body>
+</html>

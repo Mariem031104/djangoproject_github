@@ -1,0 +1,111 @@
+simplifier ca 
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Confirmer la suppression</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f3f4f6;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #1f2937;
+        }
+        .card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 440px;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .icon {
+            font-size: 48px;
+            margin-bottom: 8px;
+        }
+        h1 {
+            margin: 0 0 12px;
+            font-size: 22px;
+            color: #b91c1c;
+        }
+        p {
+            margin: 0 0 16px;
+            line-height: 1.5;
+        }
+        .details {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            text-align: left;
+        }
+        .details p {
+            margin: 4px 0;
+        }
+        .warning {
+            font-size: 14px;
+            color: #6b7280;
+        }
+        .actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 8px;
+        }
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .btn-danger {
+            background: #dc2626;
+            color: #ffffff;
+        }
+        .btn-danger:hover {
+            background: #b91c1c;
+        }
+        .btn-cancel {
+            background: #e5e7eb;
+            color: #1f2937;
+        }
+        .btn-cancel:hover {
+            background: #d1d5db;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="icon">⚠️</div>
+        <h1>Supprimer cette expédition ?</h1>
+        <p>Êtes-vous sûr de vouloir supprimer l'expédition suivante ?</p>
+
+        <div class="details">
+            <p><strong>Référence :</strong> {{ object.reference }}</p>
+            <p><strong>Départ :</strong> {{ object.ville_depart }}</p>
+            <p><strong>Arrivée :</strong> {{ object.ville_arrivee }}</p>
+        </div>
+
+        <p class="warning">Cette action est définitive et ne peut pas être annulée.</p>
+
+        <form method="post" class="actions">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Oui, supprimer</button>
+            <a href="{% url 'list' %}" class="btn btn-cancel">Annuler</a>
+        </form>
+    </div>
+</body>
+</html>
