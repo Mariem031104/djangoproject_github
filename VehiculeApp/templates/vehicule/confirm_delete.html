@@ -1,0 +1,9 @@
+<h1>Supprimer ce véhicule ?</h1>
+
+<p>Voulez-vous vraiment supprimer {{ vehicule }} ?</p>
+
+<form method="post">
+  {% csrf_token %}
+  <button type="submit">Oui, supprimer</button>
+  <a href="{% url 'List_Vehicule' %}">Annuler</a>
+</form>

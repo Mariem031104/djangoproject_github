@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Liste des entreprises</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f3f4f6; margin: 0; padding: 40px; }
+    .card { background: #fff; max-width: 1000px; margin: auto; padding: 24px; border-radius: 16px; }
+    .header { display: flex; justify-content: space-between; align-items: center; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th { background: #1f2937; color: #fff; text-align: left; padding: 12px; }
+    td { padding: 12px; border-bottom: 1px solid #e5e7eb; }
+    .btn { padding: 8px 14px; border-radius: 6px; color: #fff; text-decoration: none; font-size: 14px; }
+    .add { background: #2563eb; }
+    .view { background: #6b7280; }
+    .edit { background: #f59e0b; }
+    .delete { background: #dc2626; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <h1>Liste des entreprises</h1>
+      <a class="btn add" href="{% url 'Create_Entreprise' %}">+ Ajouter une entreprise</a>
+    </div>
+
+    <table>
+      <tr>
+        <th>Raison sociale</th>
+        <th>Matricule fiscal</th>
+        <th>Type</th>
+        <th>Gérant</th>
+        <th>Actions</th>
+      </tr>
+      {% for e in liste %}
+      <tr>
+        <td>{{ e.raison_sociale }}</td>
+        <td>{{ e.matricule_fiscal }}</td>
+        <td>{{ e.get_type_entreprise_display }}</td>
+        <td>{{ e.gerant }}</td>
+        <td>
+          <a class="btn view" href="{% url 'Details_Entreprise' e.pk %}">Voir</a>
+          <a class="btn edit" href="{% url 'Update_Entreprise' e.pk %}">Modifier</a>
+          <a class="btn delete" href="{% url 'Delete_Entreprise' e.pk %}">Supprimer</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">Aucune entreprise.</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+</body>
+</html>

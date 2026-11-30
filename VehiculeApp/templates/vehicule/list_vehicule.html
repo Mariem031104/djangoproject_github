@@ -1,0 +1,15 @@
+<h1>Liste des véhicules</h1>
+<a href="{% url 'Create_Vehicule' %}">+ Ajouter un véhicule</a>
+
+<table>
+  {% for v in liste %}
+  <tr>
+    <td>{{ v.immatriculation }}</td>
+    <td>
+      <a href="{% url 'Details_Vehicule' v.pk %}">Voir</a>
+      <a href="{% url 'Update_Vehicule' v.pk %}">Modifier</a>
+      <a href="{% url 'Delete_Vehicule' v.pk %}">Supprimer</a>
+    </td>
+  </tr>
+  {% endfor %}
+</table>

@@ -100,9 +100,9 @@
                 <td>{{ expedition.get_statut_display }}</td>
                 <td>
                     <div class="actions">
-                        <a href="{% url 'details' expedition.pk %}" class="btn btn-view">Voir</a>
+                        <a href="{% url 'Details_Expedition' expedition.pk %}" class="btn btn-view">Voir</a>
                         <a href="{% url 'Update_Expedition' expedition.pk %}" class="btn btn-edit">Modifier</a>
-                        <a href="{% url 'delete' expedition.pk %}" class="btn btn-delete" onclick="return confirm('Supprimer cette expédition ?');">Supprimer</a>
+                        <a href="{% url 'Delete_Expedition' expedition.pk %}" class="btn btn-delete">Supprimer</a>
                     </div>
                 </td>
             </tr>

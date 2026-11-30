@@ -1,0 +1,11 @@
+<h1>{{ entreprise.raison_sociale }}</h1>
+
+<p>Matricule fiscal : {{ entreprise.matricule_fiscal }}</p>
+<p>Type : {{ entreprise.get_type_entreprise_display }}</p>
+<p>Adresse : {{ entreprise.adresse }}</p>
+<p>Gérant : {{ entreprise.gerant }}</p>
+<p>Créée le : {{ entreprise.created_at|date:"d/m/Y H:i" }}</p>
+<p>Modifiée le : {{ entreprise.updated_at|date:"d/m/Y H:i" }}</p>
+
+<a href="{% url 'Update_Entreprise' entreprise.pk %}">Modifier</a>
+<a href="{% url 'List_Entreprise' %}">Retour à la liste</a>

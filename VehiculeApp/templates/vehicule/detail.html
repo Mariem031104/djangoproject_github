@@ -1,0 +1,7 @@
+<h1>Détail du véhicule</h1>
+
+<p>Immatriculation : {{ vehicule.immatriculation }}</p>
+<p>Marque : {{ vehicule.marque }}</p>
+
+<a href="{% url 'Update_Vehicule' vehicule.pk %}">Modifier</a>
+<a href="{% url 'List_Vehicule' %}">Retour à la liste</a>

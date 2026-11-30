@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Offres</title>
+</head>
+<body>
+  <h2>Offres</h2>
+
+  <ul>
+    {% for offre in offres %}
+      <li>
+        <a href="{% url 'offres:detail' offre.pk %}">Offre #{{ offre.pk }}</a>
+        — {{ offre.expedition.reference }}
+        par {{ offre.transporteur }}
+        ({{ offre.prix|floatformat:2 }} DT, {{ offre.delai_jours }} jours)
+        [{{ offre.statut }}]
+      </li>
+    {% empty %}
+      <li>Aucune offre pour le moment.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
