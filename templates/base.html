@@ -6,9 +6,16 @@
 </head>
 <body>
 <nav>
-    <a href="{% url 'List_Entreprise' %}">Entreprises</a>
+    <a href="{% url 'expeditions:liste' %}">Expéditions</a>
 
     {% if user.is_authenticated %}
+        {% if user.entreprise.type_entreprise == 'transporteur' %}
+            <a href="{% url 'List_Vehicule' %}">Mes véhicules</a>
+            <a href="{% url 'List_Mission' %}">Mes missions</a>
+        {% elif user.entreprise.type_entreprise == 'chargeur' %}
+            <a href="{% url 'expeditions:ajouter' %}">Publier une expédition</a>
+        {% endif %}
+
         <span>Connecté : {{ user.username }}</span>
         <form method="post" action="{% url 'logout' %}" style="display:inline">
             {% csrf_token %}

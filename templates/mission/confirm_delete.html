@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Supprimer la mission{% endblock %}
+
+{% block content %}
+<h2>Supprimer cette mission ?</h2>
+<p>{{ object.depart }} → {{ object.arrivee }}</p>
+
+<form method="post">
+  {% csrf_token %}
+  <button type="submit">Oui, supprimer</button>
+</form>
+
+<p><a href="{% url 'List_Mission' %}">Annuler</a></p>
+{% endblock %}

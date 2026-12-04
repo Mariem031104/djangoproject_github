@@ -2,17 +2,19 @@ from django.contrib.auth import login
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import redirect
 from django.urls import reverse_lazy
-from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
+from django.views.generic import ListView, DetailView
+from django.views.generic.edit import CreateView, UpdateView, DeleteView
 
+from .forms import InscriptionForm, EntrepriseForm
 from .models import Entreprise
-from .forms import EntrepriseForm, InscriptionForm
 
 
 # ---------- Inscription ----------
+
 class InscriptionView(CreateView):
     form_class = InscriptionForm
     template_name = 'registration/inscription.html'
-    success_url = reverse_lazy('Create_Entreprise')   # nom de ta route de création (voir urls.py)
+    success_url = reverse_lazy('Create_Entreprise')   # après inscription : créer son entreprise
 
     def form_valid(self, form):
         response = super().form_valid(form)   # crée l'utilisateur (self.object)
@@ -20,53 +22,53 @@ class InscriptionView(CreateView):
         return response
 
 
-# ---------- Lecture : public ----------
+# ---------- Pages publiques ----------
+
 class Entreprise_list(ListView):
     model = Entreprise
-    template_name = 'entreprise/list_entreprise.html'
-    context_object_name = 'liste'
+    template_name = 'entreprises/liste.html'
+    context_object_name = 'entreprises'
 
 
 class Entreprise_details(DetailView):
     model = Entreprise
-    template_name = 'entreprise/detail.html'
-    context_object_name = 'entreprise'
+    template_name = 'entreprises/detail.html'
 
 
-# ---------- Écriture : réservé aux utilisateurs connectés ----------
+# ---------- Mixin d'appartenance ----------
+
+class MonEntrepriseMixin:
+    def get_queryset(self):
+        return Entreprise.objects.filter(gerant=self.request.user)      # CORRIGÉ
+
+
+# ---------- Pages protégées ----------
+
 class Entreprise_create(LoginRequiredMixin, CreateView):
     model = Entreprise
     form_class = EntrepriseForm
-    template_name = 'entreprise/form_entreprise.html'
-    success_url = reverse_lazy('List_Entreprise')
+    template_name = 'form.html'
+    success_url = reverse_lazy('expeditions:liste')                     # CORRIGÉ
 
     def dispatch(self, request, *args, **kwargs):
-        # relation 1-1 : un utilisateur ne peut avoir qu'une seule entreprise
+        # relation 1-1 : un utilisateur qui a déjà une entreprise ne peut pas en créer une 2e
         if request.user.is_authenticated and hasattr(request.user, 'entreprise'):
-            return redirect('List_Entreprise')
+            return redirect('Details_Entreprise', pk=request.user.entreprise.pk)
         return super().dispatch(request, *args, **kwargs)
 
     def form_valid(self, form):
-        form.instance.utilisateur = self.request.user   # jamais choisi par le client
+        form.instance.gerant = self.request.user                        # CORRIGÉ
         return super().form_valid(form)
 
 
-class Entreprise_update(LoginRequiredMixin, UpdateView):
+class Entreprise_update(LoginRequiredMixin, MonEntrepriseMixin, UpdateView):
     model = Entreprise
     form_class = EntrepriseForm
-    template_name = 'entreprise/form_entreprise.html'
+    template_name = 'form.html'
     success_url = reverse_lazy('List_Entreprise')
 
-    def get_queryset(self):
-        # on ne peut modifier que sa propre entreprise
-        return Entreprise.objects.filter(utilisateur=self.request.user)
 
-
-class Entreprise_delete(LoginRequiredMixin, DeleteView):
+class Entreprise_delete(LoginRequiredMixin, MonEntrepriseMixin, DeleteView):
     model = Entreprise
-    template_name = 'entreprise/confirm_delete.html'
+    template_name = 'confirm_delete.html'
     success_url = reverse_lazy('List_Entreprise')
-
-    def get_queryset(self):
-        # on ne peut supprimer que sa propre entreprise
-        return Entreprise.objects.filter(utilisateur=self.request.user)

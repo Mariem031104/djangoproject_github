@@ -13,4 +13,4 @@ class InscriptionForm(UserCreationForm):
 class EntrepriseForm(forms.ModelForm):
     class Meta:
         model = Entreprise
-        exclude = ['utilisateur']
+        fields = ['raison_sociale', 'matricule_fiscal', 'type_entreprise', 'adresse']

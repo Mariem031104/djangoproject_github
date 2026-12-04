@@ -1,40 +1,43 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Expédition {{ expedition.reference }}</title>
-</head>
-<body>
-    <h1>Expédition {{ expedition.reference }}</h1>
-    <dl>
-        <dt>Ville de départ</dt>
-        <dd>{{ expedition.ville_depart }}</dd>
+{% extends 'base.html' %}
+{% block title %}Expédition {{ expedition.reference }}{% endblock %}
 
-        <dt>Ville d'arrivée</dt>
-        <dd>{{ expedition.ville_arrivee }}</dd>
+{% block content %}
+<h1>Expédition {{ expedition.reference }}</h1>
+<dl>
+    <dt>Ville de départ</dt>
+    <dd>{{ expedition.ville_depart }}</dd>
 
-        <dt>Poids</dt>
-        <dd>{{ expedition.poids_kg }} kg</dd>
+    <dt>Ville d'arrivée</dt>
+    <dd>{{ expedition.ville_arrivee }}</dd>
 
-        <dt>Date souhaitée</dt>
-        <dd>{{ expedition.date_souhaitee|date:"d/m/Y" }}</dd>
+    <dt>Poids</dt>
+    <dd>{{ expedition.poids_kg }} kg</dd>
 
-        <dt>Description</dt>
-        <dd>{{ expedition.description|default:"Aucune description."|linebreaksbr }}</dd>
+    <dt>Date souhaitée</dt>
+    <dd>{{ expedition.date_souhaitee|date:"d/m/Y" }}</dd>
 
-        <dt>Statut</dt>
-        <dd>{{ expedition.get_statut_display }}</dd>
+    <dt>Description</dt>
+    <dd>{{ expedition.description|default:"Aucune description."|linebreaksbr }}</dd>
 
-        <dt>Entreprise</dt>
-        <dd>{{ expedition.entreprise }}</dd>
+    <dt>Statut</dt>
+    <dd>{{ expedition.get_statut_display }}</dd>
 
-        <dt>Créée le</dt>
-        <dd>{{ expedition.created_at|date:"d/m/Y à H:i" }}</dd>
+    <dt>Entreprise</dt>
+    <dd>{{ expedition.entreprise }}</dd>
 
-        <dt>Modifiée le</dt>
-        <dd>{{ expedition.updated_at|date:"d/m/Y à H:i" }}</dd>
-    </dl>
-    <p><a href="{% url 'list' %}">Retour à la liste des expéditions</a></p>
-</body>
-</html>
+    <dt>Créée le</dt>
+    <dd>{{ expedition.created_at|date:"d/m/Y à H:i" }}</dd>
+
+    <dt>Modifiée le</dt>
+    <dd>{{ expedition.updated_at|date:"d/m/Y à H:i" }}</dd>
+</dl>
+
+{% if user.is_authenticated and expedition.entreprise == user.entreprise %}
+    <p>
+        <a href="{% url 'expeditions:modifier' expedition.reference %}">Modifier</a>
+        <a href="{% url 'expeditions:supprimer' expedition.reference %}">Supprimer</a>
+    </p>
+{% endif %}
+
+<p><a href="{% url 'expeditions:liste' %}">Retour à la liste des expéditions</a></p>
+{% endblock %}

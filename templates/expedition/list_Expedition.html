@@ -1,117 +1,67 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Liste des expéditions</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f3f4f6;
-            color: #1f2937;
-            margin: 0;
-            padding: 32px;
-        }
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            background: #ffffff;
-            padding: 24px;
-            border-radius: 12px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-        }
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-        h1 {
-            margin: 0;
-            font-size: 24px;
-        }
-        .btn {
-            display: inline-block;
-            padding: 8px 14px;
-            border-radius: 6px;
-            color: #ffffff;
-            text-decoration: none;
-            font-size: 14px;
-        }
-        .btn-add { background: #2563eb; }
-        .btn-view { background: #6b7280; }
-        .btn-edit { background: #f59e0b; }
-        .btn-delete { background: #dc2626; }
-        .btn:hover { opacity: 0.85; }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        th {
-            background: #1f2937;
-            color: #ffffff;
-            text-align: left;
-            padding: 12px;
-            font-size: 14px;
-        }
-        td {
-            padding: 12px;
-            border-bottom: 1px solid #e5e7eb;
-            font-size: 14px;
-        }
-        tr:hover td {
-            background: #f9fafb;
-        }
-        .actions {
-            display: flex;
-            gap: 6px;
-        }
-        .empty {
-            text-align: center;
-            color: #6b7280;
-            padding: 24px;
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <div class="header">
-            <h1>Liste des expéditions</h1>
-            <a href="{% url 'Create_Expedition' %}" class="btn btn-add">+ Ajouter une expédition</a>
-        </div>
+{% extends 'base.html' %}
+{% block title %}Liste des expéditions{% endblock %}
 
-        <table>
-            <tr>
-                <th>Référence</th>
-                <th>Départ</th>
-                <th>Arrivée</th>
-                <th>Date souhaitée</th>
-                <th>Poids (kg)</th>
-                <th>Statut</th>
-                <th>Actions</th>
-            </tr>
-            {% for expedition in liste %}
-            <tr>
-                <td>{{ expedition.reference }}</td>
-                <td>{{ expedition.ville_depart }}</td>
-                <td>{{ expedition.ville_arrivee }}</td>
-                <td>{{ expedition.date_souhaitee|date:"d/m/Y" }}</td>
-                <td>{{ expedition.poids_kg }}</td>
-                <td>{{ expedition.get_statut_display }}</td>
-                <td>
-                    <div class="actions">
-                        <a href="{% url 'Details_Expedition' expedition.pk %}" class="btn btn-view">Voir</a>
-                        <a href="{% url 'Update_Expedition' expedition.pk %}" class="btn btn-edit">Modifier</a>
-                        <a href="{% url 'Delete_Expedition' expedition.pk %}" class="btn btn-delete">Supprimer</a>
-                    </div>
-                </td>
-            </tr>
-            {% empty %}
-            <tr>
-                <td colspan="7" class="empty">Aucune expédition</td>
-            </tr>
-            {% endfor %}
-        </table>
+{% block content %}
+<style>
+    .container { max-width: 1000px; margin: 0 auto; background: #fff; padding: 24px;
+                 border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    h1 { margin: 0; font-size: 24px; }
+    .btn { display: inline-block; padding: 8px 14px; border-radius: 6px; color: #fff;
+           text-decoration: none; font-size: 14px; }
+    .btn-add { background: #2563eb; }
+    .btn-view { background: #6b7280; }
+    .btn-edit { background: #f59e0b; }
+    .btn-delete { background: #dc2626; }
+    .btn:hover { opacity: .85; }
+    table { width: 100%; border-collapse: collapse; }
+    th { background: #1f2937; color: #fff; text-align: left; padding: 12px; font-size: 14px; }
+    td { padding: 12px; border-bottom: 1px solid #e5e7eb; font-size: 14px; }
+    .actions { display: flex; gap: 6px; }
+    .empty { text-align: center; color: #6b7280; padding: 24px; }
+</style>
+
+<div class="container">
+    <div class="header">
+        <h1>Liste des expéditions</h1>
+        {% if user.entreprise.type_entreprise == 'chargeur' %}
+            <a href="{% url 'expeditions:ajouter' %}" class="btn btn-add">+ Ajouter une expédition</a>
+        {% endif %}
     </div>
-</body>
-</html>
+
+    <table>
+        <tr>
+            <th>Référence</th>
+            <th>Départ</th>
+            <th>Arrivée</th>
+            <th>Date souhaitée</th>
+            <th>Poids (kg)</th>
+            <th>Statut</th>
+            <th>Actions</th>
+        </tr>
+        {% for expedition in expeditions %}
+        <tr>
+            <td>{{ expedition.reference }}</td>
+            <td>{{ expedition.ville_depart }}</td>
+            <td>{{ expedition.ville_arrivee }}</td>
+            <td>{{ expedition.date_souhaitee|date:"d/m/Y" }}</td>
+            <td>{{ expedition.poids_kg }}</td>
+            <td>{{ expedition.get_statut_display }}</td>
+            <td>
+                <div class="actions">
+                    <a href="{% url 'expeditions:detail' expedition.reference %}" class="btn btn-view">Voir</a>
+                    {% if user.is_authenticated and expedition.entreprise == user.entreprise %}
+                        <a href="{% url 'expeditions:modifier' expedition.reference %}" class="btn btn-edit">Modifier</a>
+                        <a href="{% url 'expeditions:supprimer' expedition.reference %}" class="btn btn-delete">Supprimer</a>
+                    {% endif %}
+                </div>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="7" class="empty">Aucune expédition</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

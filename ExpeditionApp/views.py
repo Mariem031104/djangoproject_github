@@ -1,74 +1,63 @@
-from django.shortcuts import render, get_object_or_404
-from django.http import HttpResponse
 from django.urls import reverse_lazy
-from django.views.generic import ListView, DetailView, DeleteView, CreateView, UpdateView
+from django.views.generic import ListView, DetailView
+from django.views.generic.edit import CreateView, UpdateView, DeleteView
 
+from EntrepriseApp.mixins import ChargeurRequisMixin
+from .forms import ExpeditionForm
 from .models import Expedition
-from .form import ExpeditionForm
-from OffreApp.models import Offre
 
 
-# ---------- Vues simples (atelier précédent) ----------
+# ---------- Pages publiques ----------
 
-def home(request):
-    return HttpResponse("<h1>Welcome to Expedition App ...</h1>")
-
-
-def welcome(request, name):
-    return HttpResponse(f"<h1>hello {name}</h1>")
-
-
-# ---------- FBV en lecture (gardées comme référence) ----------
-
-def listExpedition(request):
-    liste = Expedition.objects.all()
-    return render(request, 'expedition/list_expedition.html', {"liste": liste})
-
-
-def detailsExpedition(request, pk):
-    expedition = get_object_or_404(Expedition, pk=pk)
-    return render(request, 'expedition/detail.html', {'expedition': expedition})
-
-
-# ---------- CBV ----------
-
-class Expedition_list(ListView):
+class ExpeditionListView(ListView):
     model = Expedition
-    template_name = 'expedition/list_expedition.html'
-    context_object_name = 'liste'
-
-    def get_queryset(self):
-        return Expedition.objects.select_related('entreprise').order_by('-pk')
+    template_name = 'expedition/list_Expedition.html'
+    context_object_name = 'expeditions'
 
 
-class Expedition_details(DetailView):
+class ExpeditionDetailView(DetailView):
     model = Expedition
     template_name = 'expedition/detail.html'
-    context_object_name = 'expedition'
-
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context['offres'] = Offre.objects.filter(
-            expedition=self.object
-        ).select_related('transporteur', 'vehicule')
-        return context
+    slug_field = 'reference'
+    slug_url_kwarg = 'reference'
 
 
-class Expedition_create(CreateView):
+# ---------- Mixin d'appartenance ----------
+
+class ExpeditionsDeMonEntrepriseMixin:
+    def get_queryset(self):
+        return Expedition.objects.filter(entreprise=self.request.user.entreprise)
+
+
+# ---------- Pages protégées (chargeur uniquement) ----------
+
+class ExpeditionCreateView(ChargeurRequisMixin, CreateView):
     model = Expedition
     form_class = ExpeditionForm
     template_name = 'expedition/form_expedition.html'
-    success_url = reverse_lazy('List_Expedition')
+    success_url = reverse_lazy('expeditions:liste')
+
+    def form_valid(self, form):
+        form.instance.entreprise = self.request.user.entreprise
+        return super().form_valid(form)
 
 
-class Expedition_update(UpdateView):
+class ExpeditionUpdateView(ChargeurRequisMixin,
+                           ExpeditionsDeMonEntrepriseMixin,
+                           UpdateView):
     model = Expedition
     form_class = ExpeditionForm
     template_name = 'expedition/form_expedition.html'
-    success_url = reverse_lazy('List_Expedition')
+    slug_field = 'reference'
+    slug_url_kwarg = 'reference'
+    success_url = reverse_lazy('expeditions:liste')
 
 
-class Expedition_delete(DeleteView):
+class ExpeditionDeleteView(ChargeurRequisMixin,
+                           ExpeditionsDeMonEntrepriseMixin,
+                           DeleteView):
     model = Expedition
     template_name = 'expedition/confirm_delete.html'
-    success_url = reverse_lazy('List_Expedition')
+    slug_field = 'reference'
+    slug_url_kwarg = 'reference'
+    success_url = reverse_lazy('expeditions:liste')

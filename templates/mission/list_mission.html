@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Mes missions{% endblock %}
+
+{% block content %}
+<h2>Mes missions</h2>
+<p><a href="{% url 'Create_Mission' %}">+ Ajouter une mission</a></p>
+
+<ul>
+  {% for m in liste %}
+    <li>
+      {{ m.depart }} → {{ m.arrivee }} ({{ m.date_depart|date:"d/m/Y H:i" }})
+      - véhicule : {{ m.vehicule }}
+      <a href="{% url 'Details_Mission' m.pk %}">Voir</a>
+      <a href="{% url 'Update_Mission' m.pk %}">Modifier</a>
+      <a href="{% url 'Delete_Mission' m.pk %}">Supprimer</a>
+    </li>
+  {% empty %}
+    <li>Aucune mission.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

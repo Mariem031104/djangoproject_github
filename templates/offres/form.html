@@ -1,18 +1,13 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <title>Proposer une offre</title>
-</head>
-<body>
-  <h2>Proposer une offre</h2>
+{% extends 'base.html' %}
+{% block title %}Proposer une offre{% endblock %}
+{% block content %}
+<h2>Proposer une offre</h2>
 
-  <form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Envoyer l'offre</button>
-  </form>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Envoyer l'offre</button>
+</form>
 
-  <a href="{% url 'offres:liste' %}">Retour à la liste</a>
-</body>
-</html>
+<a href="{% url 'offres:liste' %}">Retour à la liste</a>
+{% endblock %}

@@ -66,3 +66,46 @@ class Vehicule(models.Model):
 
     def __str__(self):
         return self.immatriculation
+
+
+class Mission(models.Model):
+
+    # Relation "organise" : Entreprise 1 --- * Mission
+    entreprise = models.ForeignKey(
+        'EntrepriseApp.Entreprise',
+        on_delete=models.CASCADE,
+        related_name='missions'
+    )
+
+    vehicule = models.ForeignKey(
+        Vehicule,
+        on_delete=models.PROTECT,
+        related_name='missions'
+    )
+
+    depart = models.CharField(max_length=150)
+    arrivee = models.CharField(max_length=150)
+    date_depart = models.DateTimeField()
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def clean(self):
+        super().clean()
+
+        # Règle métier : le véhicule doit appartenir à la même entreprise
+        if (
+            self.entreprise_id
+            and self.vehicule_id
+            and self.vehicule.entreprise_id != self.entreprise_id
+        ):
+            raise ValidationError({
+                'vehicule': "Ce véhicule n'appartient pas à votre entreprise."
+            })
+
+    def save(self, *args, **kwargs):
+        self.full_clean()
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return f"{self.depart} → {self.arrivee}"

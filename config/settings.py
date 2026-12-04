@@ -45,7 +45,7 @@ ROOT_URLCONF = 'config.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR / "templates"],
+        'DIRS': [BASE_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -108,13 +108,9 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # Modèle utilisateur personnalisé
 AUTH_USER_MODEL = 'EntrepriseApp.Utilisateur'
-AUTH_USER_MODEL = 'EntrepriseApp.Utilisateur'
 
-LOGIN_URL = 'login'
-LOGIN_REDIRECT_URL = 'expeditions:liste'
-LOGOUT_REDIRECT_URL = 'expeditions:liste'
-AUTH_USER_MODEL = 'EntrepriseApp.Utilisateur'
 
-LOGIN_URL = 'login'
-LOGIN_REDIRECT_URL = 'List_Entreprise'
-LOGOUT_REDIRECT_URL = 'List_Entreprise'
+# Authentification
+LOGIN_URL = 'login'                        # où envoyer un visiteur non connecté
+LOGIN_REDIRECT_URL = 'expeditions:liste'   # où aller après une connexion réussie
+LOGOUT_REDIRECT_URL = 'expeditions:liste'  # où aller après une déconnexion

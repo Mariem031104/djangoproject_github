@@ -1,24 +1,12 @@
 from django.urls import path
-from .views import (
-    home,
-    welcome,
-    listExpedition,
-    detailsExpedition,
-    Expedition_list,
-    Expedition_details,
-    Expedition_create,
-    Expedition_update,
-    Expedition_delete,
-)
+from . import views
+
+app_name = 'expeditions'
 
 urlpatterns = [
-    path('home/', home, name='home'),
-    path('welcome/<str:name>/', welcome, name='welcome'),
-    path('list/', listExpedition, name='list'),
-    path('details/<int:pk>/', detailsExpedition, name='details'),
-    path('expedition_list/', Expedition_list.as_view(), name='List_Expedition'),
-    path('expedition_details/<int:pk>/', Expedition_details.as_view(), name='Details_Expedition'),
-    path('expedition_create/', Expedition_create.as_view(), name='Create_Expedition'),
-    path('expedition_update/<int:pk>/', Expedition_update.as_view(), name='Update_Expedition'),
-    path('expedition_delete/<int:pk>/', Expedition_delete.as_view(), name='Delete_Expedition'),
+    path('', views.ExpeditionListView.as_view(), name='liste'),
+    path('ajouter/', views.ExpeditionCreateView.as_view(), name='ajouter'),
+    path('<str:reference>/', views.ExpeditionDetailView.as_view(), name='detail'),
+    path('<str:reference>/modifier/', views.ExpeditionUpdateView.as_view(), name='modifier'),
+    path('<str:reference>/supprimer/', views.ExpeditionDeleteView.as_view(), name='supprimer'),
 ]
